@@ -25,6 +25,7 @@
       '<div class="concept"><b>Concept storefront</b> for a Shenzhen University marketing project. Not a real shop and not affiliated with CMN Technology or ROOTFIT. <a href="https://github.com/cocoo645783-tech/heat-wearables-india" target="_blank" rel="noopener">See the project</a></div>' +
       '<header class="site"><div class="wrap">' +
       '<a class="logo" href="index.html"><span class="mark">' + ICON.mark + '</span><span>TaapGuard<small>Heat safety · India</small></span></a>' +
+      '<span class="tagline">Heat safety built for Indian sites.<svg viewBox="0 0 150 10" preserveAspectRatio="none"><path d="M2 8 C 50 2, 100 1, 148 5" fill="none" stroke="#F0560F" stroke-width="2.5" stroke-linecap="round"/></svg></span>' +
       '<nav class="main">' + nav.map(function (n) { return '<a href="' + n[0] + '"' + (n[2] === page ? ' class="on"' : '') + '>' + n[1] + '</a>'; }).join('') + '</nav>' +
       '<div class="hdr-cta"><a class="btn primary sm" href="shop.html#quote">Get a quote</a>' +
       '<button class="basket" aria-label="Quote basket">' + ICON.bag + '<span class="n">0</span></button>' +
@@ -222,6 +223,15 @@
     var o = $('.opt[data-plan="' + planQ + '"]'); if (o) o.click();
   }
   /* safety net: never leave hero text hidden if animations are paused (background tabs, low-power mode) */
+  /* hero v2: pointer + scroll parallax on the team photo */
+  var h2 = document.querySelector('.hero2'), art = document.querySelector('.hero-art');
+  if (h2 && art && matchMedia('(min-width:821px) and (prefers-reduced-motion:no-preference)').matches) {
+    var mx = 0, my = 0, sy = 0, raf = 0;
+    var paint = function () { raf = 0; art.style.transform = 'translate3d(' + (mx * -14) + 'px,' + (my * -10 + sy * 0.18) + 'px,0)'; };
+    h2.addEventListener('pointermove', function (e) { var r = h2.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5; if (!raf) raf = requestAnimationFrame(paint); });
+    addEventListener('scroll', function () { sy = Math.min(scrollY, 900); if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
+  }
+  setTimeout(function () { $$('.h1x .ln>span').forEach(function (e) { e.style.animation = e.parentNode.classList.contains('hot') ? 'shine 6s linear infinite' : 'none'; e.style.transform = 'none'; }); $$('.swoosh path,.tagline path').forEach(function (p) { p.style.animation = 'none'; p.style.strokeDashoffset = 0; }); $$('.hero-art-in img').forEach(function (i) { i.style.animation = 'none'; i.style.opacity = 1; }); }, 3200);
   setTimeout(function () { $$('.enter').forEach(function (e) { e.style.animation = 'none'; e.style.opacity = 1; e.style.transform = 'none'; }); }, 2600);
   setTimeout(function () { $$('.reveal').forEach(function (e) { var r = e.getBoundingClientRect(); if (r.top < innerHeight) e.classList.add('in'); }); }, 1500);
   /* jump to #section after the page is built (also when loaded by the deploy loader) */
