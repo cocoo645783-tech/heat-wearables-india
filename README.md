@@ -2,7 +2,9 @@
 
 **Market potential of a Chinese heat-warning wearable for India's construction sector**
 
-International Marketing Strategy · Shenzhen University · Presented by Sid · 10 December 2026
+International Marketing Strategy · Shenzhen University · 10 December 2026
+
+Presented by **Sid (丽春)** · Presented to **Prof. David Dai**
 
 This repository holds everything behind the project: the pitch deck, the market model, the AI lead-scouting workflow, the product adaptation webpage and every source, so each number can be checked.
 
