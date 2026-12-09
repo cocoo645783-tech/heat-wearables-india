@@ -37,7 +37,7 @@
       '<footer><div class="wrap"><div class="cols">' +
       '<div><a class="logo" href="index.html"><span class="mark">' + ICON.mark + '</span><span>TaapGuard<small>Heat safety · India</small></span></a>' +
       '<p style="margin:18px 0 0;max-width:340px">Personal heat-risk alert bands for Indian construction sites, sold with a site protocol in Hindi and regional languages.</p></div>' +
-      '<div><h4>Shop</h4><ul><li><a href="shop.html">Heat alert band</a></li><li><a href="shop.html#plans">Rent for the season</a></li><li><a href="shop.html#plans">Pilot kit</a></li><li><a href="shop.html#calc">Fleet calculator</a></li></ul></div>' +
+      '<div><h4>Shop</h4><ul><li><a href="shop.html">Heat alert band</a></li><li><a href="shop.html?plan=rent">Rent for the season</a></li><li><a href="shop.html?plan=pilot">Pilot kit</a></li><li><a href="shop.html#calc">Fleet calculator</a></li></ul></div>' +
       '<div><h4>Company</h4><ul><li><a href="about.html">About us</a></li><li><a href="partners.html">Distributors</a></li><li><a href="partners.html#oem">Supply partner</a></li><li><a href="shop.html#quote">Contact sales</a></li></ul></div>' +
       '<div><h4>Project files</h4><ul><li><a href="https://github.com/cocoo645783-tech/heat-wearables-india" target="_blank" rel="noopener">GitHub repository</a></li><li><a href="https://github.com/cocoo645783-tech/heat-wearables-india/blob/main/presentation/heat-wearables-india-deck.pdf" target="_blank" rel="noopener">Pitch deck</a></li><li><a href="https://github.com/cocoo645783-tech/heat-wearables-india/blob/main/docs/sources.md" target="_blank" rel="noopener">Sources</a></li><li><a href="https://github.com/cocoo645783-tech/heat-wearables-india/blob/main/docs/ai-use-log.md" target="_blank" rel="noopener">AI use log</a></li></ul></div>' +
       '</div><div class="legal">TaapGuard is a concept brand created by Sid for the International Marketing Strategy course at Shenzhen University (December 2026). It shows how the ROOTFIT CMZ-RF11, made by CMN Technology (Shenzhen), could be adapted and sold in India under a local brand, as ROOTFIT offers to distributors. No orders are processed and nothing is for sale. Product facts from <a href="https://heatstrokewear.com/cmz-rf11-wearable/" target="_blank" rel="noopener">the maker\'s public page</a>; product drawing © CMN Tech. Site photos from Unsplash (credits on each photo). The band is a warning tool, not a medical device. Prices in rupees, excluding GST; dollars at ₹85 = $1.</div>' +
@@ -221,6 +221,9 @@
     var r = $('input[name=plan][value=' + planQ + ']'); if (r) r.checked = true;
     var o = $('.opt[data-plan="' + planQ + '"]'); if (o) o.click();
   }
+  /* safety net: never leave hero text hidden if animations are paused (background tabs, low-power mode) */
+  setTimeout(function () { $$('.enter').forEach(function (e) { e.style.animation = 'none'; e.style.opacity = 1; e.style.transform = 'none'; }); }, 2600);
+  setTimeout(function () { $$('.reveal').forEach(function (e) { var r = e.getBoundingClientRect(); if (r.top < innerHeight) e.classList.add('in'); }); }, 1500);
   /* jump to #section after the page is built (also when loaded by the deploy loader) */
   if (location.hash.length > 1) { var tgt = document.getElementById(location.hash.slice(1)); if (tgt) setTimeout(function () { tgt.scrollIntoView({ behavior: 'smooth' }); }, 400); }
 })();
