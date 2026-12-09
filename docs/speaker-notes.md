@@ -1,6 +1,6 @@
 # Speaker notes
 
-Presented by Sid (丽春) to Prof. David Dai · 10 December 2026 · target length under 15 minutes plus questions.
+Presented by Sid (丽春) to Prof. Dr. Xieer Dai · 10 December 2026 · target length under 15 minutes plus questions.
 
 Money is spoken in US dollars at ₹85 = $1. Slide 19 (references) is not presented. On slide 12, switch to the live store in the browser for about 20 seconds, then come back.
 

@@ -4,7 +4,7 @@
 
 International Marketing Strategy · Shenzhen University · 10 December 2026
 
-Presented by **Sid (丽春)** · Presented to **Prof. David Dai**
+Presented by **Sid (丽春)** · Presented to **Prof. Dr. Xieer Dai**
 
 This repository holds everything behind the project: the pitch deck, the market model, the AI lead-scouting workflow, the product adaptation webpage and every source, so each number can be checked.
 
