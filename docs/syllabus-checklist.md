@@ -16,7 +16,7 @@ Where each course requirement is met. Requirements from the International Market
 | 1. Target market: event impact, entry barriers, white space | Slides 2–5 | [sources.md](sources.md), [competitors.csv](../analysis/data/competitors.csv) |
 | 2. Macro market: size and growth, import structure and source countries, tariffs, certification | Slides 7–8 | [model.py](../analysis/model.py) sections 1, 2, 6; [imports CSV](../analysis/data/india_imports_hs9025_2024.csv) |
 | 3. Micro demand and sales forecast: target buyer, price sensitivity, sales range, basis | Slides 9–10 | [model.py](../analysis/model.py) sections 3–4; [sales_forecast.csv](../analysis/outputs/sales_forecast.csv) |
-| 4. Product adaptation page, live webpage | Slide 11 | Live page: https://heat-band-india.vercel.app · source in [site/](../site/) |
+| 4. Product adaptation page, live webpage | Slide 11 | Live storefront https://heat-band-india.vercel.app: India edition changes, product page with Buy / Rent / Pilot, fleet calculator, distributor page, working quote form · source in [site/](../site/) |
 | 5. 2B marketing plan: customers, distributors, incentives, channel policy, roll-out | Slides 12, 14 | [speaker-notes.md](speaker-notes.md) |
 
 ## Requirements for every deliverable

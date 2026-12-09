@@ -10,7 +10,7 @@ This repository holds everything behind the project: the pitch deck, the market 
 
 | What | Where |
 |---|---|
-| Product adaptation webpage (Deliverable 4, live) | https://heat-band-india.vercel.app |
+| Live storefront: TaapGuard, the India edition (Deliverable 4) | https://heat-band-india.vercel.app (Home, Shop, About us, Partner with us) |
 | Pitch deck (PDF, 18 slides) | [presentation/heat-wearables-india-deck.pdf](presentation/heat-wearables-india-deck.pdf) |
 | Speaker notes and timing | [docs/speaker-notes.md](docs/speaker-notes.md) |
 | All sources with links | [docs/sources.md](docs/sources.md) |
@@ -30,7 +30,7 @@ presentation/   Pitch deck as PDF
 docs/           Speaker notes, sources, syllabus checklist, AI use log
 analysis/       Input data, Python model, result tables and charts
 n8n/            Lead-scout workflow (importable JSON) and a real sample run
-site/           Product adaptation webpage (static HTML, deployed on Vercel)
+site/           TaapGuard concept storefront (static HTML/CSS/JS, deployed on Vercel)
 ```
 
 ## The five deliverables

@@ -34,6 +34,10 @@ Data table columns: `title, link, published, source_query, contractor, project_t
 
 Headlines only: contracts not reported in the news are missed, and the AI does not guess a state from a city name. That is why every lead stays `verified = false` until it is checked by hand.
 
-## Second workflow: link checker
+## Second workflow: storefront quote form
+
+`TaapGuard quote and pilot requests` receives every quote, rental, pilot and distributor request sent from the live storefront (https://heat-band-india.vercel.app), cleans the fields, estimates bands for a quarter of the crew and saves it to the `quote_requests` data table. A hidden honeypot field drops bot submissions. This closes the loop of the 2B plan: the lead scout finds contractors, the storefront turns interest into a pilot request.
+
+## Third workflow: link checker
 
 A small utility workflow in the same n8n folder reads [`docs/links.txt`](../docs/links.txt) from this repository, opens every source link and records the HTTP status. Its result on 9 December 2026 is shown in [`docs/sources.md`](../docs/sources.md) (✓ opened, ⚠ site blocks automated visitors).

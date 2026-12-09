@@ -22,6 +22,7 @@ This log records every AI tool used in the project, what it was asked, what it p
 | P4 | Claude | Speaker notes for a 15-minute talk, with prices spoken in US dollars. | `docs/speaker-notes.md` |
 | P5 | Claude | Build a live product adaptation webpage, clearly labelled as a student concept, not affiliated with the manufacturer. | `site/` on Vercel |
 | P6 | Claude → n8n | Build a weekly agent workflow that finds new EPC contract awards in India, extracts contractor, state and value, scores heat risk and size, and saves leads for human checking. | `n8n/epc-lead-scout.workflow.json` |
+| P8 | Claude | Rebuild the product page as a real storefront for the India edition: home, shop with Buy / Rent / Pilot, about us, distributor page, animations, working quote form. Take inspiration from the maker's own RF11 page and use free-licence photos. | `site/` (TaapGuard concept brand), n8n quote workflow |
 | P7 | n8n (GPT-5 mini) | System instruction: "You read Indian business news headlines about construction contracts. Extract only what the headline states. Do not guess. If a field is not stated, use an empty string or 0." | Structured fields per headline |
 
 ## 3. The agent workflow (n8n EPC lead scout)
@@ -35,6 +36,8 @@ This log records every AI tool used in the project, what it was asked, what it p
 **Inputs:** public news headlines only. No personal data.
 
 **Selected output (real run, 9 December 2026):** 14 leads. Top three: GR Infraprojects, ₹1,897 crore railway EPC contract in Madhya Pradesh (score 100); Solarworld Energy Solutions, ₹650 crore solar order in Maharashtra (91); Titagarh Rail Systems, Pune Metro maintenance contract (82). Full table: [`n8n/sample_output_2026-12-09.csv`](../n8n/sample_output_2026-12-09.csv).
+
+Storefront images: product photos are the band images used in the deck; the exploded drawing and packaging image come from the maker's public RF11 page and are credited to CMN Tech; site photos are free Unsplash images credited on each photo. The quote form was tested end to end on 9 December 2026 (one row marked TEST in `quote_requests`).
 
 ## 4. How outputs were verified
 
