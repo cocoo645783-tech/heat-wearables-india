@@ -11,6 +11,7 @@ This log records every AI tool used in the project, what it was asked, what it p
 | Claude | Anthropic Claude Opus | Turning the research into the deck, writing the Python model, building the webpage and the n8n workflow, checking figures |
 | n8n (cloud) with Information Extractor | OpenAI GPT-5 mini | The agent workflow: reads weekly contract news and extracts contractor, state and value |
 | Python (pandas, matplotlib) | – | Reproducible calculations and charts. No AI at run time |
+| Visual Studio Code | – (code editor) | Opening, editing and running the project files: Python model, site pages, n8n workflow file and repo |
 
 ## 2. Prompts and workflow instructions (summaries)
 
