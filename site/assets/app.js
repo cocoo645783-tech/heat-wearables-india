@@ -221,4 +221,6 @@
     var r = $('input[name=plan][value=' + planQ + ']'); if (r) r.checked = true;
     var o = $('.opt[data-plan="' + planQ + '"]'); if (o) o.click();
   }
+  /* jump to #section after the page is built (also when loaded by the deploy loader) */
+  if (location.hash.length > 1) { var tgt = document.getElementById(location.hash.slice(1)); if (tgt) setTimeout(function () { tgt.scrollIntoView({ behavior: 'smooth' }); }, 400); }
 })();
