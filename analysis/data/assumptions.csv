@@ -1,0 +1,16 @@
+key,value,unit,type,source
+fx_inr_per_usd,85,INR per USD,assumption,Fixed planning rate used across the deck
+construction_workers,73920000,workers,evidence,PIB - PLFS Annual Report 2025 (https://www.pib.gov.in/PressReleasePage.aspx?PRID=2150169)
+high_heat_district_share,0.57,share,evidence,CEEW district heat-risk mapping (https://www.ceew.in/publications/mapping-climate-risks-of-extreme-heat-in-indian-districts)
+organized_share,0.10,share,assumption,Proxy for contractors able to buy PPE (about 90% of Indian workforce is informal)
+high_exertion_share,0.25,share,assumption,Share of each crew in high-exertion roles (rebar asphalt roof-slab welding)
+price_inr,2299,INR per band,decision,Our B2B list price excluding GST
+rental_inr_month,249,INR per band per month,decision,Heat-season rental price
+rental_months,5,months,assumption,Mar-Jun plus one humid month
+ppe_spend_per_worker_usd_2026,35.6,USD per worker per year,evidence,Ken Research India PPE market (2025)
+fob_usd,15,USD per band,assumption,Not published by CMN Tech - to be confirmed by supplier quote
+freight_insurance_rate,0.05,share of FOB,assumption,Typical small-electronics sea freight and insurance
+bcd_rate,0.10,share of CIF,evidence,Indian Customs Tariff HS 9025.19 (https://eximpe.com/hsncode-finder/90251910)
+sws_rate,0.10,share of BCD,evidence,Social Welfare Surcharge on basic customs duty
+igst_rate,0.18,share,evidence,IGST on HS 9025.19 - recoverable as input tax credit (https://eximpe.com/hsncode-finder/90251910)
+bis_and_adaptation_inr,140,INR per band,assumption,BIS testing about 4 lakh over 5000 bands (80) plus adaptation (60)

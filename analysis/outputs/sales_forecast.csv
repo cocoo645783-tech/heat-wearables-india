@@ -1,0 +1,10 @@
+scenario,year,pilots,firms_rolled_out,sites_per_firm,replacements_or_tenders,bands,revenue_inr_cr,revenue_usd_k
+conservative,2027,5,1,2,0,1000,0.23,27.0
+conservative,2028,10,5,2,0,3500,0.8,95.0
+conservative,2029,12,10,3,300,9000,2.07,243.0
+base,2027,8,3,2,0,2300,0.53,62.0
+base,2028,15,9,3,250,8500,1.95,230.0
+base,2029,20,18,4,1000,21000,4.83,568.0
+optimistic,2027,12,5,2,0,3700,0.85,100.0
+optimistic,2028,20,16,3,400,14400,3.31,389.0
+optimistic,2029,25,30,4,7500,40000,9.2,1082.0

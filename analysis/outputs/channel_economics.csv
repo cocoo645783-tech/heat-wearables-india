@@ -1,0 +1,7 @@
+channel,fee_type,acquisition_cost,logistics_returns,buyer_data,role,keep_low_inr,keep_high_inr,keep_low_usd,keep_high_usd
+Direct key accounts,none,High,We ship and replace under warranty,Full,Lead 2027,673.0,673.0,7.9,7.9
+IndiaMART (B2B platform),subscription,Low,We ship and handle returns,Full buyer contact,Lead 2027,603.0,603.0,7.1,7.1
+Social commerce (LinkedIn WhatsApp),none,Medium,Leads pass to direct sales,Full,Support 2027,673.0,673.0,7.9,7.9
+Own website (DTC),payment fee,High,We ship and handle returns,Full,Support 2027,627.0,627.0,7.4,7.4
+Amazon Business,referral fee,Low,Platform return rules,Limited,Samples only,397.0,558.0,4.7,6.6
+Regional distributors,margin,Low,Distributor stocks and takes returns,Limited,Scale late 2027,98.0,213.0,1.2,2.5

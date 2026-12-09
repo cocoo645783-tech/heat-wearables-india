@@ -1,0 +1,7 @@
+channel,fee_type,fee_low,fee_high,fixed_fee_inr_year,acquisition_cost,logistics_returns,buyer_data,role,source
+Direct key accounts,none,0,0,0,High,We ship and replace under warranty,Full,Lead 2027,Our plan
+IndiaMART (B2B platform),subscription,0,0,35000,Low,We ship and handle returns,Full buyer contact,Lead 2027,IndiaMART MDC price list (https://corporate.indiamart.com/indiamart-paid-service-mdc/)
+Social commerce (LinkedIn WhatsApp),none,0,0,0,Medium,Leads pass to direct sales,Full,Support 2027,Our plan
+Own website (DTC),payment fee,0.02,0.02,0,High,We ship and handle returns,Full,Support 2027,Typical payment gateway fee (assumption)
+Amazon Business,referral fee,0.05,0.12,0,Low,Platform return rules,Limited,Samples only,Amazon India fee schedule (https://sell.amazon.in/fees-and-pricing)
+Regional distributors,margin,0.20,0.25,0,Low,Distributor stocks and takes returns,Limited,Scale late 2027,Our channel policy

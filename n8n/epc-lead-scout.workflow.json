@@ -1,0 +1,321 @@
+{
+  "name": "EPC Lead Scout – Heat Wearables India",
+  "nodes": [
+    {
+      "name": "Run now",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        120
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Every Monday 9am",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        330
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Search queries",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        224
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// News searches that tend to surface new EPC contract awards in India.\n// when:7d matches the weekly schedule so runs do not overlap.\nconst queries = [\n  '\"EPC contract\" awarded India highway when:7d',\n  '\"letter of award\" construction India when:7d',\n  'bags order EPC infrastructure India when:7d',\n  'metro rail civil contract awarded India when:7d',\n  'solar EPC order India when:7d'\n];\nreturn queries.map(query => ({ json: { query } }));"
+      }
+    },
+    {
+      "name": "Fetch Google News RSS",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        224
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "=https://news.google.com/rss/search?q={{ encodeURIComponent($json.query) }}&hl=en-IN&gl=IN&ceid=IN:en",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "RSS to JSON",
+      "type": "n8n-nodes-base.xml",
+      "typeVersion": 1,
+      "position": [
+        700,
+        224
+      ],
+      "parameters": {
+        "mode": "xmlToJson",
+        "dataPropertyName": "data",
+        "options": {
+          "explicitArray": false
+        }
+      }
+    },
+    {
+      "name": "Flatten and dedupe",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        920,
+        224
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// One item per headline, duplicates removed, newest 5 per search kept.\nconst queryItems = $('Search queries').all();\nconst seen = new Set();\nconst rows = [];\n$input.all().forEach((feed, i) => {\n  let items = feed.json?.rss?.channel?.item || [];\n  if (!Array.isArray(items)) items = [items];\n  const picked = [];\n  for (const it of items) {\n    const title = String(it.title || '').trim();\n    const key = title.toLowerCase().replace(/\\s+-\\s+[^-]+$/, '');\n    if (!title || seen.has(key)) continue;\n    seen.add(key);\n    picked.push({\n      title,\n      link: it.link || '',\n      published: it.pubDate ? new Date(it.pubDate).toISOString() : '',\n      source_query: queryItems[i]?.json?.query || ''\n    });\n  }\n  picked.sort((a, b) => (b.published || '').localeCompare(a.published || ''));\n  rows.push(...picked.slice(0, 5));\n});\nreturn rows.map(json => ({ json }));"
+      }
+    },
+    {
+      "name": "Extract contract details",
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1.2,
+      "position": [
+        1220,
+        224
+      ],
+      "parameters": {
+        "text": "=Headline: {{ $json.title }}\nPublished: {{ $json.published }}",
+        "schemaType": "fromAttributes",
+        "attributes": {
+          "attributes": [
+            {
+              "name": "contractor",
+              "type": "string",
+              "description": "Company that won or received the order. Empty string if not stated.",
+              "required": true
+            },
+            {
+              "name": "project_type",
+              "type": "string",
+              "description": "One of: highway, metro, rail, solar, building, water, power, port, other",
+              "required": true
+            },
+            {
+              "name": "state",
+              "type": "string",
+              "description": "Indian state where the work happens, full name. Empty string if not stated.",
+              "required": true
+            },
+            {
+              "name": "value_crore",
+              "type": "number",
+              "description": "Order value in Indian rupees crore. 0 if not stated. Convert lakh or billion if needed.",
+              "required": true
+            },
+            {
+              "name": "is_contract_award",
+              "type": "boolean",
+              "description": "True only if the headline reports a new contract, order or letter of award.",
+              "required": true
+            },
+            {
+              "name": "summary",
+              "type": "string",
+              "description": "One plain sentence, max 20 words.",
+              "required": true
+            }
+          ]
+        },
+        "options": {
+          "systemPromptTemplate": "You read Indian business news headlines about construction contracts. Extract only what the headline states. Do not guess. If a field is not stated, use an empty string or 0."
+        }
+      }
+    },
+    {
+      "name": "OpenAI model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1220,
+        440
+      ],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "openAiApi": {
+          "name": "OpenAI (add your own)"
+        }
+      }
+    },
+    {
+      "name": "Score heat risk and size",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1480,
+        224
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Transparent scoring. Rules are written out so a human can check them.\n// heat_risk 3 = IMD core heatwave zone states, 2 = hot and humid states, 1 = other, 0 = unknown\n// lead_score = (heat_risk x 2 + size_score + 2 if new award) / 11 x 100\nconst CORE = ['rajasthan','punjab','haryana','delhi','uttar pradesh','madhya pradesh','gujarat','maharashtra','telangana','andhra pradesh','odisha','bihar','jharkhand','west bengal','chhattisgarh'];\nconst HUMID = ['tamil nadu','karnataka','kerala','goa','assam','tripura'];\nconst base = $('Flatten and dedupe').all();\nconst best = new Map();\n$input.all().forEach((item, i) => {\n  const o = item.json.output || {};\n  const state = String(o.state || '').trim();\n  const s = state.toLowerCase();\n  const heat_risk = !s ? 0 : CORE.some(c => s.includes(c)) ? 3 : HUMID.some(c => s.includes(c)) ? 2 : 1;\n  const v = Number(o.value_crore) || 0;\n  const size_score = v >= 1000 ? 3 : v >= 250 ? 2 : v > 0 ? 1 : 0;\n  const award = o.is_contract_award === true;\n  const lead_score = Math.round((heat_risk * 2 + size_score + (award ? 2 : 0)) / 11 * 100);\n  if (lead_score === 0) return;\n  const contractor = String(o.contractor || '');\n  const row = {\n    ...base[i].json,\n    contractor,\n    project_type: String(o.project_type || 'other'),\n    state,\n    value_crore: v,\n    is_contract_award: award,\n    summary: String(o.summary || ''),\n    heat_risk,\n    size_score,\n    lead_score,\n    verified: false,\n    verifier_note: 'Not checked yet. Open the link and confirm contractor, state and value.'\n  };\n  // Same story from several outlets: same contractor word + same value. Keep the best scored one.\n  const key = contractor ? contractor.toLowerCase().split(' ')[0] + '|' + Math.round(v) : row.title;\n  if (!best.has(key) || best.get(key).lead_score < lead_score) best.set(key, row);\n});\nreturn [...best.values()].sort((a, b) => b.lead_score - a.lead_score).map(json => ({ json }));"
+      }
+    },
+    {
+      "name": "Save to epc_leads",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        1780,
+        224
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "epc_leads"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Run now": {
+      "main": [
+        [
+          {
+            "node": "Search queries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every Monday 9am": {
+      "main": [
+        [
+          {
+            "node": "Search queries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search queries": {
+      "main": [
+        [
+          {
+            "node": "Fetch Google News RSS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Google News RSS": {
+      "main": [
+        [
+          {
+            "node": "RSS to JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS to JSON": {
+      "main": [
+        [
+          {
+            "node": "Flatten and dedupe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Flatten and dedupe": {
+      "main": [
+        [
+          {
+            "node": "Extract contract details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract contract details": {
+      "main": [
+        [
+          {
+            "node": "Score heat risk and size",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score heat risk and size": {
+      "main": [
+        [
+          {
+            "node": "Save to epc_leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Extract contract details",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

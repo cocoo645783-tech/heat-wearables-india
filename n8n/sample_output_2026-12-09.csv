@@ -1,0 +1,15 @@
+lead_score,heat_risk,size_score,is_contract_award,contractor,state,project_type,value_crore,published,title,verified
+100,3,3,true,GR Infraprojects,Madhya Pradesh,rail,1897,2026-12-06,GR Infraprojects Wins ₹1897 Crore Railway EPC Contract in Madhya Pradesh - scanx.trade,false
+91,3,2,true,Solarworld Energy Solutions,Maharashtra,solar,650,2026-12-08,"Solarworld Energy Solutions Wins ₹650 Crore Order, Maharashtra Solar Projects To Add Up To 200 MW - Free Press Journal",false
+82,3,3,false,NHAI,Gujarat,highway,1780,2026-12-08,NHAI Carrying Out 20 Works Worth ₹1780 Crore on NH-48 in Gujarat - DeshGujarat,false
+82,3,1,true,Titagarh Rail Systems,Maharashtra,metro,82.31,2026-12-07,Titagarh Rail Systems awarded ₹82.31 crore Rolling Stock Maintenance Contract for Pune Metro - Metro Rail Today,false
+73,3,0,true,ACI Infocom,Maharashtra,solar,0,2026-12-04,ACI Infocom bags two Bhagwati Group orders for 25 MW of solar projects in Maharashtra - PropNewsTime,false
+55,3,0,false,Sterling Port,Gujarat,port,0,2026-12-04,Gujarat govt terminates Sterling Port's contract for berth facilities at Dahej port - Projects Today,false
+55,1,2,true,Dilip Buildcon,Jammu and Kashmir,building,578.6,2026-12-08,Dilip Buildcon shares surge 4% after securing Rs 578.60 crore order from NBCC for Srinagar township project - Business Upturn,false
+55,3,0,false,Vikran Engineering,Maharashtra,solar,0,2026-12-08,Vikran Engineering completes 100 MW of 969 MW Maharashtra solar project - ET EnergyWorld,false
+45,0,3,true,Tata Projects,,power,4000,2026-12-07,Tata Projects Bags Over Rs 4000 Cr Power Transmission Order From Power Grid - BW Businessworld,false
+36,0,2,true,NBCC,,building,578.6,2026-12-08,NBCC awards ₹578.6 crore satellite township package - Urban Acres,false
+36,2,0,false,,Karnataka,metro,0,2026-12-07,"Bengaluru Metro Pink Line: Underground Trials Begin, 13.76-km Stretch Targets Mid-2027 Launch - Metro Rail News",false
+27,0,1,true,Krystal Integrated Services,,rail,17.295,2026-12-07,Krystal Integrated Services Wins Rs. 172.95 mn Railway Contract - Construction World,false
+27,0,1,true,Danish Power,,solar,41.94,2026-12-08,Danish Power Wins ₹41.94 Crore Solar BESS Transformer Orders - Multibagg AI,false
+18,0,0,true,L&T,,building,0,2026-12-04,L&T bags EPC order for Phase II of Bengaluru airport's Terminal 2 - PropNewsTime,false
