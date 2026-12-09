@@ -33,3 +33,7 @@ Data table columns: `title, link, published, source_query, contractor, project_t
 ## Limits
 
 Headlines only: contracts not reported in the news are missed, and the AI does not guess a state from a city name. That is why every lead stays `verified = false` until it is checked by hand.
+
+## Second workflow: link checker
+
+A small utility workflow in the same n8n folder reads [`docs/links.txt`](../docs/links.txt) from this repository, opens every source link and records the HTTP status. Its result on 9 December 2026 is shown in [`docs/sources.md`](../docs/sources.md) (✓ opened, ⚠ site blocks automated visitors).
