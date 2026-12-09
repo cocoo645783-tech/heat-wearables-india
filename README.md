@@ -11,7 +11,7 @@ This repository holds everything behind the project: the pitch deck, the market 
 | What | Where |
 |---|---|
 | Live storefront: TaapGuard, the India edition (Deliverable 4) | https://heat-band-india.vercel.app (Home, Shop, About us, Partner with us) |
-| Pitch deck (PDF, 18 slides) | [presentation/heat-wearables-india-deck.pdf](presentation/heat-wearables-india-deck.pdf) |
+| Pitch deck (PDF, 19 slides) | [presentation/heat-wearables-india-deck.pdf](presentation/heat-wearables-india-deck.pdf) |
 | Speaker notes and timing | [docs/speaker-notes.md](docs/speaker-notes.md) |
 | All sources with links | [docs/sources.md](docs/sources.md) |
 | Syllabus checklist (where each deliverable is) | [docs/syllabus-checklist.md](docs/syllabus-checklist.md) |
@@ -38,10 +38,10 @@ site/           TaapGuard concept storefront (static HTML/CSS/JS, deployed on Ve
 1. **Target market and global event:** heat at work as a global phenomenon, why India and why now (slides 2–5)
 2. **Macro market:** size funnel, PPE growth, HS 9025 import structure, tariffs and BIS (slides 6–8)
 3. **Micro demand:** buyer, price sensitivity, sales forecast (slides 9–10)
-4. **Product adaptation:** India edition and site protocol (slide 11 and the live webpage)
-5. **2B marketing plan and channels:** funnel, distributor incentives, channel economics, route to site (slides 12–14)
+4. **Product adaptation:** India edition and site protocol (slide 11, plus the live store on slide 12)
+5. **2B marketing plan and channels:** funnel, distributor incentives, channel economics, route to site (slides 13–15)
 
-Plus the analytics and AI workflow (slide 15), the recommendation (slide 16) and references (slide 18).
+Plus the analytics and AI workflow (slide 16), the recommendation (slide 17) and references (slide 19).
 
 ## How to check the numbers
 
