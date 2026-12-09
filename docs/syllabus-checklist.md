@@ -33,7 +33,7 @@ Where each course requirement is met. Requirements from the International Market
 
 | Component | Status |
 |---|---|
-| Oral presentation, 15 minutes | Deck ready, about 14:20 spoken: [PDF](../presentation/heat-wearables-india-deck.pdf), [notes](speaker-notes.md) |
+| Oral presentation, 15 minutes | Deck ready, about 14:30 spoken: [PDF](../presentation/heat-wearables-india-deck.pdf), [notes](speaker-notes.md) |
 | Electronic package on GitHub: process record, source code, AI prompt log, Markdown docs | This repository: [process-record.md](process-record.md), [ai-use-log.md](ai-use-log.md), code in `analysis/`, `n8n/`, `site/` |
 | Showcase output linked from report and package | Product webpage https://heat-band-india.vercel.app |
 | Printed report, PDF, max 5,000 words and 20 pages | To do after the presentation (due "Final") |

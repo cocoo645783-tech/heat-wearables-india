@@ -22,11 +22,11 @@ Money is spoken in US dollars at ₹85 = $1. Slide 18 (references) is not presen
 | 12 | Finding our first customers | 1:00 |
 | 13 | Which channels earn the most per band? | 0:50 |
 | 14 | From Shenzhen to an Indian site | 0:40 |
-| 15 | How we collect, check and forecast | 0:45 |
+| 15 | How we collect, check and forecast | 0:55 |
 | 16 | Fund a gated pilot, not a full launch | 1:00 |
 | 17 | Thank you | 0:10 |
 | 18 | References | – |
-| | **Total** | **14:20** |
+| | **Total** | **14:30** |
 
 ## Script
 
@@ -93,7 +93,7 @@ Two checks keep this honest. 21,000 bands is only 2% of the serviceable market. 
 
 A band cannot cool anyone. It only helps if the site knows what to do next. So every pilot comes with a three-step protocol, based on NHAI’s April 2026 guidelines.
 Orange means caution: slow down, drink about a litre of water an hour and check on your partner. Red means stop: rest 10 to 15 minutes in the shade and tell the supervisor. Confusion or collapse is an emergency: call 108 or 112 and cool the worker on site.
-We also adapt the band for India. We add a humidity sensor from the sister model RF21, graded vibration for noisy sites, no easy off switch, swappable straps for shared use, a BIS-registered battery, and a site kit in Hindi and regional languages. We do not add screens, GPS or mobile data, because they raise cost and drain the battery.
+We also adapt the band for India. We add a humidity sensor from the sister model RF21, graded vibration for noisy sites, no easy off switch, swappable straps for shared use, a BIS-registered battery, and a site kit in Hindi and regional languages. We do not add screens, GPS or mobile data, because they raise cost and drain the battery. The full adaptation is on the live product page shown at the bottom of this slide.
 
 ### 12. Finding our first customers  ·  1:00
 
@@ -112,10 +112,10 @@ So we lead with direct sales and IndiaMART, use social media for leads, use Amaz
 This is the route from Shenzhen to an Indian site. Because I am based in Guangdong, we can check quality at the factory before each shipment. Volume goes by sea, and only pilot batches go by air. An Indian importer holds the BIS registration and pays duty, and a warehouse in Delhi NCR keeps stock and spare straps.
 The roll-out follows the heat calendar: prepare in early 2027, run pilots in the March to June peak, prove results in the second half of the year, and scale in the 2028 season.
 
-### 15. How we collect, check and forecast  ·  0:45
+### 15. How we collect, check and forecast  ·  0:55
 
-This slide shows the analytics and AI workflow. First, it collects heat forecasts, tenders and project news. Second, n8n stores the data and Python cleans it. Third, an AI agent scores each firm by heat risk and project size, and Python runs the forecast and the charts. Fourth, a person checks every figure against its source. Fifth, the output is a ranked lead list and pre-season alerts for clients.
-The code, the prompt log and the verification notes will be in the GitHub repository. In the pilot, we use the same method to compare band alerts with WBGT readings.
+This slide shows the analytics and AI workflow. Every week, n8n collects new contract-award news. An AI model reads each headline and pulls out the contractor, the state and the contract value. Fixed rules then score heat risk and size, and Python runs the forecast and the charts. A person checks every lead and every figure before it is used.
+I built and ran it this week. It found 14 leads. The top one is GR Infraprojects, which won a railway contract worth about 220 million dollars in Madhya Pradesh, a core heatwave state. The workflow, the code and the AI-use log are in the GitHub repository. In the pilot, we use the same method to compare band alerts with WBGT readings.
 
 ### 16. Fund a gated pilot, not a full launch  ·  1:00
 

@@ -51,7 +51,7 @@ This log records every AI tool used in the project, what it was asked, what it p
 | The research concluded "do not proceed" with a full launch | Reframed as a gated pilot with three go/no-go tests (accuracy, demand, cost) |
 | BIS testing cost was counted twice in the funding ask | Bands at ₹1,546 duty paid (₹15.5 lakh) plus BIS ₹4.0 lakh plus pilots ₹5.5 lakh = ₹25 lakh |
 | Lancet labour-hours figure appears as 639 bn (report) and 640 bn (WHO summary) | Kept the report's 639 bn and noted the rounding |
-| Speaker script ran over 15 minutes | Cut to about 14:20 |
+| Speaker script ran over 15 minutes | Cut to about 14:30 |
 | Some research links were broken or cut off | Fixed or removed (see sources Part B) |
 | Draft visuals used stereotyped images of Indian workers | Removed. The deck uses product images and charts only |
 | First workflow run: the AI service rejected the chosen model, and one story appeared many times | Switched model; added merging of repeat stories and a 7-day window |
